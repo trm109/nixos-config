@@ -14,6 +14,7 @@
       "gamemode"
       "lxd"
       "keyd"
+      "uinput"
     ]; # Enable ‘sudo’ for the user.
   };
 }

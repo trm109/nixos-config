@@ -75,25 +75,48 @@ in
         allowedUDPPortRanges = steam-udp-port-ranges;
       };
 
-    # prevents steam from spamming logs by trying to start the upower service when it is disabled.
-    services.dbus.packages = lib.mkIf (!config.services.upower.enable) [
-      (pkgs.writeTextDir "etc/dbus-1/system.d/deny-upower.conf" ''
-        <!DOCTYPE busconfig PUBLIC
-           "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
-           "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+    services = {
+      sunshine = {
+        enable = true;
+        autoStart = false; # Handled by headless Hyprland instance
+        capSysAdmin = true;
+        openFirewall = true;
+      };
+      # prevents steam from spamming logs by trying to start the upower service when it is disabled.
+      dbus.packages = lib.mkIf (!config.services.upower.enable) [
+        (pkgs.writeTextDir "etc/dbus-1/system.d/deny-upower.conf" ''
+          <!DOCTYPE busconfig PUBLIC
+             "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
+             "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
 
-        <busconfig>
-          <policy context="default">
-            <deny own="org.freedesktop.UPower"/>
-            <deny send_destination="org.freedesktop.UPower"/>
-          </policy>
-        </busconfig>
-      '')
-    ];
+          <busconfig>
+            <policy context="default">
+              <deny own="org.freedesktop.UPower"/>
+              <deny send_destination="org.freedesktop.UPower"/>
+            </policy>
+          </busconfig>
+        '')
+      ];
+    };
     programs = {
       steam = {
         enable = true;
         protontricks.enable = true; # Enable ProtonTricks
+        package = pkgs.steam.override {
+          extraPkgs =
+            pkgs: with pkgs; [
+              xorg.libXcursor
+              xorg.libXi
+              xorg.libXinerama
+              xorg.libXScrnSaver
+              libpng
+              libpulseaudio
+              libvorbis
+              stdenv.cc.cc.lib
+              libkrb5
+              keyutils
+            ];
+        };
         # gamescopeSession = {
         #   enable = true;
         # };
@@ -101,6 +124,7 @@ in
       gamescope = {
         enable = true;
         #package = pkgs.gamescope-wsi;
+        enableWsi = true;
         #capSysNice = true;
         #args = [
         #  "--output-width"

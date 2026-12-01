@@ -19,6 +19,7 @@ in
       # package = if config.modules.firmware.gpu.radeon.enable then pkgs.ollama-rocm else pkgs.ollama;
       loadModels = [
         "qwen2.5-coder:7b"
+        "mimo-v2.6:9b"
         "qwen3.5:9b"
       ];
       syncModels = true;
