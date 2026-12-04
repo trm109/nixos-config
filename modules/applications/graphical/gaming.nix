@@ -76,11 +76,21 @@ in
       };
 
     services = {
-      sunshine = {
+      moonshine = {
         enable = true;
-        autoStart = false; # Handled by headless Hyprland instance
-        capSysAdmin = true;
-        openFirewall = true;
+        user = "saik"; # must be declared in users.users
+        # Required: the default application points at /usr/bin/steam, which doesn't exist on NixOS.
+        settings.application = [
+          {
+            title = "Steam";
+            command = [
+              "/run/current-system/sw/bin/steam"
+              "-steamos3"
+              "steam://open/bigpicture"
+            ];
+            steam_integration = true;
+          }
+        ];
       };
       # prevents steam from spamming logs by trying to start the upower service when it is disabled.
       dbus.packages = lib.mkIf (!config.services.upower.enable) [

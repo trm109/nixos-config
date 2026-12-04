@@ -20,10 +20,10 @@ in
       kernelPackages = pkgs.linuxPackages_latest;
       # crashDump.enable = true;
     };
-    services = {
-      # scx.enable = if hostType == "desktop" then true else false; # enables sched-ext
-      scx.enable = true;
-    };
+    # services = {
+    #   # scx.enable = if hostType == "desktop" then true else false; # enables sched-ext
+    #   scx.enable = true;
+    # };
     # These services don't do anything
     systemd.services = {
       mount-pstore.enable = lib.mkDefault false;
