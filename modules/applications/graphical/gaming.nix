@@ -80,6 +80,9 @@ in
         enable = true;
         user = "saik"; # must be declared in users.users
         # Required: the default application points at /usr/bin/steam, which doesn't exist on NixOS.
+        firewallInterfaces = [
+          "enp14s0"
+        ];
         settings.application = [
           {
             title = "Steam";

@@ -43,6 +43,10 @@
       device = "/dev/disk/by-uuid/BE8C-1CCD";
       fsType = "vfat";
     };
+    "/home/saik/Data" = {
+      device = "/dev/disk/by-uuid/003943a6-9f54-4c2a-8860-84260337271e";
+      fsType = "btrfs";
+    };
   };
 
   swapDevices = [
