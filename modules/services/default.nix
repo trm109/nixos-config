@@ -19,7 +19,7 @@ in
     ./keyring.nix
     ./keyd.nix
     ./gameserver.nix
-    ./ollama.nix
+    ./ai.nix
     ./homelab
   ];
   options.modules.services = {
@@ -40,7 +40,7 @@ in
       keyring.enable = false;
       homelab.enable = false;
       ssh.enable = false;
-      ollama.enable = false;
+      ai.enable = false;
     };
   };
 }

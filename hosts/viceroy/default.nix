@@ -17,7 +17,7 @@
     services = {
       # gameserver.vintagestory.enable = true;
       keyd.enable = true;
-      ollama.enable = true;
+      ai.enable = true;
     };
   };
   #TODO debugging steam failing to launch
